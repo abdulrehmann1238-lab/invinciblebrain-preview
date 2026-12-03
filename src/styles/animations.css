@@ -1,0 +1,188 @@
+/* Lightweight GPU-accelerated Animations — Invincible Brain */
+
+@keyframes slowDrift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes neuralFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes wordmarkReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.38em;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.26em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loaderProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes neuralDash {
+  0% {
+    stroke-dashoffset: 340;
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.42;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.26;
+  }
+}
+
+.animate-hero-drift {
+  animation: slowDrift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-marker-ring {
+  animation: gentlePulse 2.8s ease-in-out infinite;
+}
+
+.animate-wordmark-reveal {
+  animation: wordmarkReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-loader-progress {
+  transform-origin: left center;
+  animation: loaderProgress 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-neural-dash {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: neuralDash 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-neural-float {
+  animation: neuralFloat 7s ease-in-out infinite;
+}
+
+/* Nav link hover underline */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #B18B65;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* IntersectionObserver scroll-reveal classes */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-drift,
+  .animate-scroll-cue,
+  .animate-marker-ring,
+  .animate-neural-float,
+  .animate-wordmark-reveal,
+  .animate-loader-progress,
+  .animate-neural-dash {
+    animation: none !important;
+  }
+
+  .reveal-up,
+  .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

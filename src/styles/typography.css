@@ -1,0 +1,104 @@
+/* Editorial Typography System — Invincible Brain */
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
+}
+
+.eyebrow {
+  font-family: 'Manrope', Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.display-hero {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.55rem, 5.4vw, 4.95rem);
+}
+
+.display-section {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.05rem, 3.8vw, 3.6rem);
+}
+
+.display-statement {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.15rem, 4.3vw, 4.1rem);
+}
+
+.heading-card {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.45rem, 2vw, 1.95rem);
+}
+
+.body-editorial {
+  font-family: 'Manrope', Inter, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: #454641;
+}
+
+.article-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.88;
+  color: #343632;
+  margin-bottom: 1.5rem;
+}
+
+.article-prose h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: #172522;
+  margin-top: 3rem;
+  margin-bottom: 1.15rem;
+}
+
+.article-prose h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #172522;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.article-prose ul {
+  margin-bottom: 1.5rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.article-prose li {
+  font-size: 1.025rem;
+  line-height: 1.8;
+  color: #3B3D38;
+  margin-bottom: 0.55rem;
+}
+
+.drop-cap::first-letter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  float: left;
+  font-size: 3.9rem;
+  line-height: 0.84;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #172522;
+  font-weight: 500;
+}

@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #F7F5EF;
+    --color-bg-secondary: #EAE7DE;
+    --color-dark-primary: #172522;
+    --color-dark-secondary: #222E29;
+    --color-text-primary: #292B28;
+    --color-text-secondary: #77766E;
+    --color-bronze: #B18B65;
+    --color-sage: #A8B1A1;
+    --color-white: #FFFFFF;
+    --color-border: #DDDAD1;
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Manrope', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #172522;
+    color: #F7F5EF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B18B65;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle atmospheric grain overlay for cinematic dark surfaces */
+.surface-grain {
+  position: relative;
+}
+
+.surface-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(247, 245, 239, 0.55) 0.55px, transparent 0.55px);
+  background-size: 16px 16px;
+}
+
+/* Editorial hairlines */
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #DDDAD1 15%, #DDDAD1 85%, transparent 100%);
+}
+
+.editorial-divider-dark {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(247, 245, 239, 0.16) 15%, rgba(247, 245, 239, 0.16) 85%, transparent 100%);
+}
+
+/* Editorial container */
+.container-editorial {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAE7DE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B4A8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E8B80;
+}
